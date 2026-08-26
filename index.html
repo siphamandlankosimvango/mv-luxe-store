@@ -1,112 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MV Luxe | Smart Gadgets. Easier Living.</title>
-  <meta name="description" content="MV Luxe — smart, stylish and practical home gadgets designed to elevate your everyday.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MV Luxe | Elevate Your Everyday</title>
+<meta name="description" content="MV Luxe — smart, stylish and practical home gadgets.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#"><span class="brand-mark">MV</span><span>MV LUXE</span></a>
-    <nav>
-      <a href="#shop">Shop</a>
-      <a href="#categories">Categories</a>
-      <a href="#why-us">Why MV Luxe</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="cart-btn" onclick="openCart()">Cart <span id="cart-count">0</span></button>
-  </header>
+<header>
+  <a class="logo" href="#"><span>MV</span> LUXE</a>
+  <nav><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#why">Why Us</a><a href="#contact">Contact</a></nav>
+  <button class="cart" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">SMART • STYLISH • PRACTICAL</p>
-        <h1>Elevate<br><em>Your Everyday.</em></h1>
-        <p>Discover clever home gadgets designed to make cleaning, cooking and everyday living easier.</p>
-        <a class="btn" href="#shop">Shop the collection</a>
-      </div>
-      <div class="hero-card">
-        <span>MV</span>
-        <p>SMART GADGETS<br><strong>EASIER LIVING</strong></p>
-      </div>
-    </section>
-
-    <section id="categories" class="section">
-      <div class="section-head">
-        <p class="eyebrow">EXPLORE</p>
-        <h2>Shop by category</h2>
-      </div>
-      <div class="category-grid">
-        <a href="#shop">Kitchen <span>→</span></a>
-        <a href="#shop">Cleaning <span>→</span></a>
-        <a href="#shop">Smart Home <span>→</span></a>
-        <a href="#shop">Organisation <span>→</span></a>
-      </div>
-    </section>
-
-    <section id="shop" class="section products-section">
-      <div class="section-head">
-        <p class="eyebrow">THE FIRST COLLECTION</p>
-        <h2>Featured products</h2>
-      </div>
-      <div class="products">
-        <article class="product">
-          <div class="product-art">CLEAN<br>SMART</div>
-          <div class="product-info"><h3>Electric Cleaning Brush</h3><p>Powerful everyday cleaning made easier.</p><strong>R299</strong><button onclick="addToCart('Electric Cleaning Brush',299)">Add to cart</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">MOTION<br>LIGHT</div>
-          <div class="product-info"><h3>Motion-Sensor LED Lights</h3><p>Light up cupboards, wardrobes and dark spaces.</p><strong>R199</strong><button onclick="addToCart('Motion-Sensor LED Lights',199)">Add to cart</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">5 IN 1<br>KITCHEN</div>
-          <div class="product-info"><h3>5-in-1 Vegetable Cutter</h3><p>Slice and prep with less effort.</p><strong>R249</strong><button onclick="addToCart('5-in-1 Vegetable Cutter',249)">Add to cart</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">TOUCH<br>FREE</div>
-          <div class="product-info"><h3>Automatic Soap Dispenser</h3><p>A cleaner, smarter way to wash your hands.</p><strong>R349</strong><button onclick="addToCart('Automatic Soap Dispenser',349)">Add to cart</button></div>
-        </article>
-        <article class="product">
-          <div class="product-art">FRESH<br>GRIND</div>
-          <div class="product-info"><h3>Electric Spice Grinder</h3><p>Freshly ground spices at the touch of a button.</p><strong>R299</strong><button onclick="addToCart('Electric Spice Grinder',299)">Add to cart</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="why-us" class="why section">
-      <div><p class="eyebrow">THE MV LUXE STANDARD</p><h2>Small upgrades.<br>Big difference.</h2></div>
-      <div class="benefits">
-        <div><b>01</b><h3>Carefully selected</h3><p>Useful products chosen for everyday homes.</p></div>
-        <div><b>02</b><h3>Simple shopping</h3><p>A clean, mobile-first experience.</p></div>
-        <div><b>03</b><h3>Customer first</h3><p>Clear communication from order to delivery.</p></div>
-      </div>
-    </section>
-
-    <section class="newsletter section">
-      <p class="eyebrow">JOIN MV LUXE</p>
-      <h2>Be first to discover new arrivals.</h2>
-      <form onsubmit="subscribe(event)"><input type="email" placeholder="Your email address" required><button class="btn" type="submit">Join</button></form>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div><a class="brand" href="#"><span class="brand-mark">MV</span><span>MV LUXE</span></a><p>Elevate Your Everyday.</p></div>
-    <div><p><strong>Customer Care</strong></p><p>WhatsApp: Add your number</p><p>Email: Add your email</p></div>
-    <div><p><strong>Policies</strong></p><p>Shipping • Returns • Privacy</p></div>
-  </footer>
-
-  <div id="cart-modal" class="modal" onclick="if(event.target===this)closeCart()">
-    <div class="modal-box">
-      <button class="close" onclick="closeCart()">×</button>
-      <p class="eyebrow">YOUR BAG</p><h2>Cart</h2>
-      <div id="cart-items"></div>
-      <div class="cart-total">Total: <strong id="cart-total">R0</strong></div>
-      <button class="btn full" onclick="checkout()">Checkout</button>
-      <small>Demo checkout — connect your payment gateway before accepting live orders.</small>
-    </div>
+<section class="hero">
+  <div>
+    <p class="eyebrow">SMART • STYLISH • PRACTICAL</p>
+    <h1>Elevate<br><i>Your Everyday.</i></h1>
+    <p>Discover clever home gadgets designed to make everyday living easier.</p>
+    <a class="btn" href="#shop">SHOP NOW</a>
   </div>
-  <script src="script.js"></script>
-</body>
-</html>
+  <div class="hero-mark"><strong>MV</strong><small>MV LUXE</small><small>ELEVATE YOUR EVERYDAY.</small></div>
+</section>
+
+<section id="categories" class="section">
+  <p class="eyebrow">EXPLORE</p><h2>Shop by category</h2>
+  <div class="cats"><a href="#shop">Kitchen →</a><a href="#shop">Cleaning →</a><a href="#shop">Smart Home →</a><a href="#shop">Organisation →</a></div>
+</section>
+
+<section id="shop" class="section">
+  <p class="eyebrow">THE FIRST COLLECTION</p><h2>Featured products</h2>
+  <div class="products">
+    <article><div class="pic">CLEAN<br>SMART</div><h3>Electric Cleaning Brush</h3><p>Powerful everyday cleaning made easier.</p><b>R299</b><button onclick="addToCart('Electric Cleaning Brush',299)">Add to Cart</button></article>
+    <article><div class="pic">MOTION<br>LIGHT</div><h3>Motion-Sensor LED Lights</h3><p>Light up cupboards, wardrobes and dark spaces.</p><b>R199</b><button onclick="addToCart('Motion-Sensor LED Lights',199)">Add to Cart</button></article>
+    <article><div class="pic">5 IN 1<br>KITCHEN</div><h3>5-in-1 Vegetable Cutter</h3><p>Slice and prep with less effort.</p><b>R249</b><button onclick="addToCart('5-in-1 Vegetable Cutter',249)">Add to Cart</button></article>
+    <article><div class="pic">TOUCH<br>FREE</div><h3>Automatic Soap Dispenser</h3><p>A cleaner, smarter way to wash your hands.</p><b>R349</b><button onclick="addToCart('Automatic Soap Dispenser',349)">Add to Cart</button></article>
+    <article><div class="pic">FRESH<br>GRIND</div><h3>Electric Spice Grinder</h3><p>Freshly ground spices at the touch of a button.</p><b>R299</b><button onclick="addToCart('Electric Spice Grinder',299)">Add to Cart</button></article>
+  </div>
+</section>
+
+<section id="why" class="why"><div><p class="eyebrow">THE MV LUXE STANDARD</p><h2>Small upgrades.<br>Big difference.</h2></div><div class="benefits"><div><b>01</b><h3>Carefully selected</h3><p>Useful products chosen for everyday homes.</p></div><div><b>02</b><h3>Simple shopping</h3><p>A clean, mobile-first experience.</p></div><div><b>03</b><h3>Customer first</h3><p>Clear communication from order to delivery.</p></div></div></section>
+
+<section class="section contact" id="contact">
+  <p class="eyebrow">CUSTOMER CARE</p><h2>We're here to help.</h2>
+  <p>WhatsApp: <a href="https://wa.me/27825481957">082 548 1957</a></p>
+  <p>Email: <a href="mailto:motivemedia.sa@gmail.com">motivemedia.sa@gmail.com</a></p>
+  <a class="btn" href="https://wa.me/27825481957?text=Hello%20MV%20Luxe%2C%20I%20have%20a%20question%20about%20your%20products.">CHAT ON WHATSAPP</a>
+</section>
+
+<footer><div class="logo"><span>MV</span> LUXE</div><p>Elevate Your Everyday.</p></footer>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeCart()">
+ <div class="box"><button class="x" onclick="closeCart()">×</button><p class="eyebrow">YOUR BAG</p><h2>Cart</h2><div id="items"></div><h3>Total: <span id="total">R0</span></h3><button class="btn full" onclick="checkout()">CHECKOUT VIA WHATSAPP</button><small>Live card payments will be connected before launch.</small></div>
+</div>
+<script src="script.js"></script>
+</body></html>
